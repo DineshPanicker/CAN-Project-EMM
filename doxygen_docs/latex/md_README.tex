@@ -1,0 +1,124 @@
+\chapter{Zephyr CAN Logger (ESP32-\/\+S3 + MCP2515 + ST7735\+R/\+LVGL)}
+\hypertarget{md_README}{}\label{md_README}\index{Zephyr CAN Logger (ESP32-\/S3 + MCP2515 + ST7735R/LVGL)@{Zephyr CAN Logger (ESP32-\/S3 + MCP2515 + ST7735R/LVGL)}}
+\label{md_README_autotoc_md0}%
+\Hypertarget{md_README_autotoc_md0}%
+ This project implements a {\bfseries{real-\/time CAN logger}} using {\bfseries{Zephyr RTOS}} on an {\bfseries{ESP32-\/\+S3 Dev\+KitC}}. It uses\+:
+
+
+\begin{DoxyItemize}
+\item {\bfseries{MCP2515}} (SPI CAN controller) for CAN bus communication
+\item {\bfseries{ST7735R}} SPI display + {\bfseries{LVGL}} for the GUI
+\item A {\bfseries{USB-\/to-\/\+CAN}} adapter on the PC for generating/monitoring CAN traffic
+\end{DoxyItemize}
+
+The LCD shows {\bfseries{“\+Waiting for CAN frames…”}} and updates once CAN frames are received.
+
+\DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md2}{}\doxysection{\texorpdfstring{Prerequisites}{Prerequisites}}\label{md_README_autotoc_md2}
+
+\begin{DoxyItemize}
+\item Zephyr workspace already initialized (you are using {\ttfamily \texorpdfstring{$\sim$}{\string~}/\+Embedded-\/\+C-\/\+CPP/zephyrproject/zephyr})
+\item {\ttfamily west} set up and working
+\item {\ttfamily can-\/utils} installed for testing on Linux
+\end{DoxyItemize}
+
+Install {\ttfamily can-\/utils} (if needed)\+: 
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ apt\ update}
+\DoxyCodeLine{sudo\ apt\ install\ -\/y\ can-\/utils}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md4}{}\doxysection{\texorpdfstring{Build and Flash (\+ESP32-\/\+S3)}{Build and Flash (ESP32-S3)}}\label{md_README_autotoc_md4}
+From your Zephyr folder, build and flash the application\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cd\ \string~/Embedded-\/C-\/CPP/zephyrproject/zephyr}
+\DoxyCodeLine{west\ build\ -\/b\ esp32s3\_devkitc/esp32s3/procpu\ -\/p\ always\ \string~/Embedded-\/C-\/CPP/emm\_prj\_can}
+\DoxyCodeLine{west\ flash}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md6}{}\doxysection{\texorpdfstring{Set up the USB-\/\+CAN interface (\+Linux)}{Set up the USB-CAN interface (Linux)}}\label{md_README_autotoc_md6}
+Bring up {\ttfamily can0} at {\bfseries{500 kbit/s}}\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ ip\ link\ set\ can0\ down}
+\DoxyCodeLine{sudo\ ip\ link\ set\ can0\ type\ can\ bitrate\ 500000}
+\DoxyCodeLine{sudo\ ip\ link\ set\ can0\ up}
+\DoxyCodeLine{}
+\DoxyCodeLine{ip\ -\/details\ link\ show\ can0}
+
+\end{DoxyCode}
+
+
+\DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md8}{}\doxysection{\texorpdfstring{Testing}{Testing}}\label{md_README_autotoc_md8}
+\hypertarget{md_README_autotoc_md9}{}\doxysubsection{\texorpdfstring{Listener (\+Terminal 1)}{Listener (Terminal 1)}}\label{md_README_autotoc_md9}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{candump\ can0}
+
+\end{DoxyCode}
+\hypertarget{md_README_autotoc_md10}{}\doxysubsection{\texorpdfstring{Sender (\+Terminal 2)}{Sender (Terminal 2)}}\label{md_README_autotoc_md10}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{cansend\ can0\ 123\#DEADBEEF00112233}
+\DoxyCodeLine{cansend\ can0\ 321\#0102030405060708}
+
+\end{DoxyCode}
+
+
+{\bfseries{Expected\+:}}
+\begin{DoxyItemize}
+\item {\ttfamily candump} shows the frames on the PC
+\item ESP32 receives frames via MCP2515
+\item LCD updates from “\+Waiting for CAN frames…” to the latest received frame(s)
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md12}{}\doxysection{\texorpdfstring{Serial Output (optional)}{Serial Output (optional)}}\label{md_README_autotoc_md12}
+To view ESP32 logs over UART\+:
+
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{sudo\ minicom\ -\/D\ /dev/ttyACM0\ -\/b\ 115200}
+
+\end{DoxyCode}
+
+
+Exit minicom\+:
+\begin{DoxyItemize}
+\item {\ttfamily Ctrl+A} then {\ttfamily X}
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md14}{}\doxysection{\texorpdfstring{Notes / Troubleshooting}{Notes / Troubleshooting}}\label{md_README_autotoc_md14}
+
+\begin{DoxyItemize}
+\item Ensure CAN wiring is correct\+: {\bfseries{CANH↔\+CANH}}, {\bfseries{CANL↔\+CANL}}, and connect {\bfseries{GND}} between USB-\/\+CAN and your ESP/\+MCP2515 setup.
+\item CAN bus typically needs proper termination (often 120Ω at each end; \texorpdfstring{$\sim$}{\string~}60Ω across CANH/\+CANL when powered off).
+\item If the LCD is blank, verify {\bfseries{BLK/backlight}} is powered (often tie BLK to 3.\+3V).
+\end{DoxyItemize}
+
+\DoxyHorRuler{0}
+\hypertarget{md_README_autotoc_md16}{}\doxysection{\texorpdfstring{Project Layout (typical)}{Project Layout (typical)}}\label{md_README_autotoc_md16}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{emm\_prj\_can/}
+\DoxyCodeLine{\ \ CMakeLists.txt}
+\DoxyCodeLine{\ \ prj.conf}
+\DoxyCodeLine{\ \ boards/}
+\DoxyCodeLine{\ \ \ \ esp32s3\_devkitc\_procpu.overlay}
+\DoxyCodeLine{\ \ src/}
+\DoxyCodeLine{\ \ \ \ main.c}
+\DoxyCodeLine{\ \ README.md}
+
+\end{DoxyCode}
+ 
