@@ -1,0 +1,25 @@
+\doxysection{CAN Message Queue}
+\hypertarget{group__can__msgq}{}\label{group__can__msgq}\index{CAN Message Queue@{CAN Message Queue}}
+
+
+\texorpdfstring{$<$}{<} display\+\_\+blanking\+\_\+off()  
+
+
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{group__can__msgq_ga21533cdd0cc2b65c51f6e0c9ee09819b}\label{group__can__msgq_ga21533cdd0cc2b65c51f6e0c9ee09819b} 
+{\bfseries K\+\_\+\+MSGQ\+\_\+\+DEFINE} (can\+\_\+msgq, sizeof(struct can\+\_\+frame), 64, 4)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+\texorpdfstring{$<$}{<} display\+\_\+blanking\+\_\+off() 
+
+\texorpdfstring{$<$}{<} RTOS primitives\+: threads, mutex, msgq, sleep device\+\_\+is\+\_\+ready(), DEVICE\+\_\+\+DT\+\_\+\+GET() \texorpdfstring{$<$}{<} DT\+\_\+\+ALIAS(), DT\+\_\+\+CHOSEN() macros printk() for UART debug output \texorpdfstring{$<$}{<} Zephyr CAN API (works for both TWAI and MCP2515) \texorpdfstring{$<$}{<} LVGL graphics library
+
+Thread-\/safe FIFO queue bridging the CAN driver and the RX thread.
+
+The Zephyr CAN driver calls {\ttfamily can\+\_\+add\+\_\+rx\+\_\+filter\+\_\+msgq()} to register this queue. Whenever a matching CAN frame arrives (interrupt context), the driver automatically enqueues a copy of the frame here. The CAN RX thread dequeues frames using {\ttfamily k\+\_\+msgq\+\_\+get()} with K\+\_\+\+FOREVER, so it sleeps until work arrives.
+
+Capacity\+: 64 frames — absorbs bursts without dropping frames even if the RX thread is momentarily delayed by a higher-\/priority task. 

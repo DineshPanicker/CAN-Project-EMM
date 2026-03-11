@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['interface_20linux_0',['Set up the USB-CAN interface (Linux)',['../md_README.html#autotoc_md6',1,'']]]
+  ['rx_20↔_20ui_20thread_0',['Shared State (CAN RX ↔ UI thread)',['../group__shared__state.html',1,'']]]
 ];

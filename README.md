@@ -27,11 +27,12 @@ sudo apt install -y can-utils
 
 ## Build and Flash (ESP32-S3)
 
-From your Zephyr folder, build and flash the application:
+From your Zephyr folder(in my case its located in a different place), build and flash the application:
 
 ```bash
-cd ~/Embedded-C-CPP/zephyrproject/zephyr
-west build -b esp32s3_devkitc/esp32s3/procpu -p always ~/Embedded-C-CPP/emm_prj_can
+cd ~/Embedded-C-CPP/zephyrproject/
+source .venv/bin/activate
+west build -b esp32s3_devkitc/esp32s3/procpu -p always ~/CAN-Project-EMM/
 west flash
 ```
 

@@ -1,4 +1,5 @@
 var searchData=
 [
-  ['and_20flash_20esp32_20s3_0',['Build and Flash (ESP32-S3)',['../md_README.html#autotoc_md4',1,'']]]
+  ['handles_0',['LVGL Widget Handles',['../group__lvgl__widgets.html',1,'']]],
+  ['hardware_1',['Hardware',['../main_8c.html#autotoc_md0',1,'']]]
 ];
